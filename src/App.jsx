@@ -2,43 +2,53 @@
 // Hero et Footer sont déjà extraits : servez-vous-en comme modèles.
 // Partie 1 du TP : extraire CartePlante et Header.
 
-import { useState } from "react";
-import { plantes } from "./data/plantes.js";
-import Hero from "./components/Hero.jsx";
-import Footer from "./components/Footer.jsx";
+import { useState } from 'react';
+import { plantes } from './data/plantes.js';
+import Hero from './components/Hero.jsx';
+import Footer from './components/Footer.jsx';
 import CartePlante from './components/CartePlante.jsx';
 import Header from './components/Header.jsx';
 import Bandeau from './components/Bandeau.jsx';
-import Conseil from "./components/Conseil.jsx";
+import Conseil from './components/Conseil.jsx';
 
 const conseils = [
-  {
-    titre: "Arroser moins",
-    texte: "La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser.",
-  },
-  {
-    titre: "Tourner le pot",
-    texte: "Un quart de tour chaque semaine pour une pousse bien droite.",
-  },
-  {
-    titre: "Dépoussiérer",
-    texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière.",
-  },
+	{
+		titre: 'Arroser moins',
+		texte: 'La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser.',
+	},
+	{
+		titre: 'Tourner le pot',
+		texte: 'Un quart de tour chaque semaine pour une pousse bien droite.',
+	},
+	{
+		titre: 'Dépoussiérer',
+		texte: 'Un chiffon humide sur les feuilles, elles captent mieux la lumière.',
+	},
 ];
 
 function App() {
-  const [sombre, setSombre] = useState(false);
-  const [difficulte, setDifficulte] = useState("toutes");
-  const plantesFiltrees =
-    difficulte === "toutes"
-      ? plantes
-      : plantes.filter((plante) => plante.difficulte === difficulte);
+	const [sombre, setSombre] = useState(false);
+	const [difficulte, setDifficulte] = useState('toutes');
+	const [recherche, setRecherche] = useState('');
 
-  function basculerTheme() {
-    setSombre(!sombre);
-  }
+	const plantesFiltrees = plantes.filter((plante) => {
+		const correspondDifficulte =
+			difficulte === 'toutes' || plante.difficulte === difficulte;
 
-  return (
+		const texteRecherche = recherche.toLowerCase();
+
+		const correspondRecherche =
+			plante.nom.toLowerCase().includes(texteRecherche) ||
+			plante.nomLatin.toLowerCase().includes(texteRecherche);
+
+		return correspondDifficulte && correspondRecherche;
+	});
+
+	function basculerTheme() {
+		setSombre(!sombre);
+	}
+
+	return (
 		<div className={sombre ? 'site sombre' : 'site'}>
 			<Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
@@ -50,17 +60,27 @@ function App() {
 				<section className='boutique'>
 					<div className='boutique-entete'>
 						<h2>Toutes nos plantes</h2>
-						<p className='nb-plantes'>{plantesFiltrees.length} plantes</p>
+						<p className='nb-plantes'>
+							{plantesFiltrees.length} plante
+							{plantesFiltrees.length > 1 ? 's' : ''}
+						</p>
 					</div>
 
 					<div className='outils'>
 						<input
 							type='search'
 							placeholder='Rechercher une plante…'
+							value={recherche}
+							onChange={(event) =>
+								setRecherche(event.target.value)
+							}
 						/>
+
 						<select
 							value={difficulte}
-							onChange={(event) => setDifficulte(event.target.value)}
+							onChange={(event) =>
+								setDifficulte(event.target.value)
+							}
 						>
 							<option value='toutes'>
 								Toutes les difficultés
@@ -87,6 +107,7 @@ function App() {
 					</button>
 				</aside>
 			</div>
+
 			<section className='conseils'>
 				{conseils.map(({ titre, texte }) => (
 					<Conseil key={titre} titre={titre} texte={texte} />
@@ -95,7 +116,7 @@ function App() {
 
 			<Footer />
 		</div>
-  );
+	);
 }
 
 export default App;
