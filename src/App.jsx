@@ -2,6 +2,7 @@
 // Hero et Footer sont déjà extraits : servez-vous-en comme modèles.
 // Partie 1 du TP : extraire CartePlante et Header.
 
+
 import { useState } from 'react';
 import { plantes } from './data/plantes.js';
 import Hero from './components/Hero.jsx';
@@ -10,6 +11,7 @@ import CartePlante from './components/CartePlante.jsx';
 import Header from './components/Header.jsx';
 import Bandeau from './components/Bandeau.jsx';
 import Conseil from './components/Conseil.jsx';
+import Panier from './components/Panier.jsx';
 
 const conseils = [
 	{
@@ -30,6 +32,8 @@ function App() {
 	const [sombre, setSombre] = useState(false);
 	const [difficulte, setDifficulte] = useState('toutes');
 	const [recherche, setRecherche] = useState('');
+	const [lignes, setLignes] = useState([]);
+	const [prochainId, setProchainId] = useState(1);
 
 	const plantesFiltrees = plantes.filter((plante) => {
 		const correspondDifficulte =
@@ -46,6 +50,24 @@ function App() {
 
 	function basculerTheme() {
 		setSombre(!sombre);
+	}
+
+	function ajouterAuPanier(plante) {
+		const nouvelleLigne = {
+			id: prochainId,
+			plante: plante,
+		};
+
+		setLignes([...lignes, nouvelleLigne]);
+		setProchainId(prochainId + 1);
+	}
+
+	function retirerDuPanier(id) {
+		setLignes(lignes.filter((ligne) => ligne.id !== id));
+	}
+
+	function viderLePanier() {
+		setLignes([]);
 	}
 
 	return (
@@ -93,19 +115,20 @@ function App() {
 
 					<div className='produits'>
 						{plantesFiltrees.map((plante) => (
-							<CartePlante key={plante.id} plante={plante} />
+							<CartePlante
+								key={plante.id}
+								plante={plante}
+								onAjouter={ajouterAuPanier}
+							/>
 						))}
 					</div>
 				</section>
 
-				<aside className='panier' id='panier'>
-					<h2>Mon panier (0)</h2>
-					<p className='panier-vide'>Votre panier est vide.</p>
-					<p className='panier-total'>Total : 0,00 €</p>
-					<button type='button' className='bouton'>
-						Vider le panier
-					</button>
-				</aside>
+				<Panier
+					lignes={lignes}
+					onRetirer={retirerDuPanier}
+					onVider={viderLePanier}
+				/>
 			</div>
 
 			<section className='conseils'>
