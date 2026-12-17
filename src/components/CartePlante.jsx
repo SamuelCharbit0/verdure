@@ -24,7 +24,7 @@ function CartePlante({ plante }) {
 				<h3>{plante.nom}</h3>
 				<p className='nom-latin'>{plante.nomLatin}</p>
 			</div>
-			<button onClick={() => setLikes(likes + 1)}>
+			<button className='lien-details' onClick={() => setLikes(likes + 1)}>
       J'aime ({likes})
     </button>
 
