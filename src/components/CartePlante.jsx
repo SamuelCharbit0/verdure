@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { formaterPrix } from '../utils/format.js';
-import { useState } from "react";
 
 const LIBELLES = {
 	facile: 'Facile',
