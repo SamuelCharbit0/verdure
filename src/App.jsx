@@ -4,7 +4,6 @@
 
 import { useState } from "react";
 import { plantes } from "./data/plantes.js";
-import { formaterPrix } from "./utils/format.js";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from './components/CartePlante.jsx';
@@ -12,7 +11,6 @@ import Header from './components/Header.jsx';
 import Bandeau from './components/Bandeau.jsx';
 import Conseil from "./components/Conseil.jsx";
 
-const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
 const conseils = [
   {
     titre: "Arroser moins",
@@ -30,6 +28,11 @@ const conseils = [
 
 function App() {
   const [sombre, setSombre] = useState(false);
+  const [difficulte, setDifficulte] = useState("toutes");
+  const plantesFiltrees =
+    difficulte === "toutes"
+      ? plantes
+      : plantes.filter((plante) => plante.difficulte === difficulte);
 
   function basculerTheme() {
     setSombre(!sombre);
@@ -47,7 +50,7 @@ function App() {
 				<section className='boutique'>
 					<div className='boutique-entete'>
 						<h2>Toutes nos plantes</h2>
-						<p className='nb-plantes'>{plantes.length} plantes</p>
+						<p className='nb-plantes'>{plantesFiltrees.length} plantes</p>
 					</div>
 
 					<div className='outils'>
@@ -55,7 +58,10 @@ function App() {
 							type='search'
 							placeholder='Rechercher une plante…'
 						/>
-						<select>
+						<select
+							value={difficulte}
+							onChange={(event) => setDifficulte(event.target.value)}
+						>
 							<option value='toutes'>
 								Toutes les difficultés
 							</option>
@@ -66,7 +72,7 @@ function App() {
 					</div>
 
 					<div className='produits'>
-						{plantes.map((plante) => (
+						{plantesFiltrees.map((plante) => (
 							<CartePlante key={plante.id} plante={plante} />
 						))}
 					</div>
