@@ -1,3 +1,5 @@
+Partie 1 :
+
 R1:L'état du thème sombre se trouve à la ligne 14 du fichier App.jsx
 Lorsque l'utilisateur clique sur le bouton « Thème sombre ».
 -La fonction basculerTheme() est appelée.
@@ -40,3 +42,12 @@ R4:App
 Header reçoit "sombre" pour connaître l'état du thème et "onBasculerTheme" pour le modifier.
 CartePlante reçoit "plante" pour afficher les informations de chaque plante.
 Hero et Footer n'ont pas besoin de props car leur contenu est fixe.
+
+Partie 2 :
+
+N1 : Celeste Ngola
+N2 : Samuel Charbit
+N3 : Celeste Ngola
+N4 : Samuel Charbit
+N5 : Celeste Ngola
+N6 : Samuel Charbit
