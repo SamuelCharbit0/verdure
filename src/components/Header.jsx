@@ -27,7 +27,7 @@ function Header({ sombre, onBasculerTheme }) {
 					className='bouton-theme'
 					onClick={onBasculerTheme}
 				>
-					Thème sombre
+					{sombre ? "mode clair" : "mode sombre"}
 				</button>
 
 				<a href='#panier' className='bouton bouton-contour'>

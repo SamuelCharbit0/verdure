@@ -10,8 +10,23 @@ import Footer from "./components/Footer.jsx";
 import CartePlante from './components/CartePlante.jsx';
 import Header from './components/Header.jsx';
 import Bandeau from './components/Bandeau.jsx';
+import Conseil from "./components/Conseil.jsx";
 
 const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
+const conseils = [
+  {
+    titre: "Arroser moins",
+    texte: "La plupart des plantes meurent d’un excès d’eau, touchez la terre avant d’arroser.",
+  },
+  {
+    titre: "Tourner le pot",
+    texte: "Un quart de tour chaque semaine pour une pousse bien droite.",
+  },
+  {
+    titre: "Dépoussiérer",
+    texte: "Un chiffon humide sur les feuilles, elles captent mieux la lumière.",
+  },
+];
 
 function App() {
   const [sombre, setSombre] = useState(false);
@@ -66,6 +81,11 @@ function App() {
 					</button>
 				</aside>
 			</div>
+			<section className='conseils'>
+				{conseils.map(({ titre, texte }) => (
+					<Conseil key={titre} titre={titre} texte={texte} />
+				))}
+			</section>
 
 			<Footer />
 		</div>
