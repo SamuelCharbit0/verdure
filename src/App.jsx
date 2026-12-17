@@ -9,6 +9,7 @@ import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 import CartePlante from './components/CartePlante.jsx';
 import Header from './components/Header.jsx';
+import Bandeau from './components/Bandeau.jsx';
 
 const LIBELLES = { facile: "Facile", intermediaire: "Intermédiaire", expert: "Expert" };
 
@@ -22,6 +23,8 @@ function App() {
   return (
 		<div className={sombre ? 'site sombre' : 'site'}>
 			<Header sombre={sombre} onBasculerTheme={basculerTheme} />
+
+			<Bandeau message="Livraison offerte dès 40 € d'achat" />
 
 			<Hero />
 
