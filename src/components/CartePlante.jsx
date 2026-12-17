@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { formaterPrix } from '../utils/format.js';
 
 const LIBELLES = {
@@ -7,6 +8,8 @@ const LIBELLES = {
 };
 
 function CartePlante({ plante }) {
+	const [details, setDetails] = useState(false);
+
 	return (
 		<article className='produit'>
 			<div>
@@ -17,8 +20,27 @@ function CartePlante({ plante }) {
 
 				<p className='etiquette'>{LIBELLES[plante.difficulte]}</p>
 
+				{plante.prix < 15 && (
+					<p className='etiquette etiquette-prix'>Petit prix</p>
+				)}
+
 				<h3>{plante.nom}</h3>
 				<p className='nom-latin'>{plante.nomLatin}</p>
+
+				<button
+					type='button'
+					className='lien-details'
+					onClick={() => setDetails(!details)}
+				>
+					{details ? 'Masquer' : 'Détails'}
+				</button>
+
+				{details && (
+					<div>
+						<p>Lumière : {plante.lumiere}</p>
+						<p>Arrosage : {plante.arrosage}</p>
+					</div>
+				)}
 			</div>
 
 			<div className='produit-bas'>
