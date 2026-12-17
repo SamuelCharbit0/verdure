@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { formaterPrix } from '../utils/format.js';
+import { useState } from "react";
 
 const LIBELLES = {
 	facile: 'Facile',
@@ -7,8 +8,10 @@ const LIBELLES = {
 	expert: 'Expert',
 };
 
+
 function CartePlante({ plante }) {
 	const [details, setDetails] = useState(false);
+	const [likes, setLikes] = useState(0);
 
 	return (
 		<article className='produit'>
@@ -42,6 +45,9 @@ function CartePlante({ plante }) {
 					</div>
 				)}
 			</div>
+			<button className='lien-details' onClick={() => setLikes(likes + 1)}>
+      J'aime ({likes})
+    </button>
 
 			<div className='produit-bas'>
 				<p className='prix'>{formaterPrix(plante.prix)}</p>
