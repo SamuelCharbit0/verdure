@@ -75,6 +75,7 @@ function App() {
 			<Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
 			<Bandeau message="Livraison offerte dès 40 € d'achat" />
+      
 
 			<Hero />
 
@@ -122,6 +123,27 @@ function App() {
 							/>
 						))}
 					</div>
+					{plantesFiltrees.length > 0 ? (
+						<div className='produits'>
+							{plantesFiltrees.map((plante) => (
+								<CartePlante key={plante.id} plante={plante} />
+							))}
+						</div>
+					) : (
+						<div className='message-vide'>
+							<p>Aucune plante ne correspond à votre recherche.</p>
+							<button
+								type='button'
+								className='bouton'
+								onClick={() => {
+									setRecherche('');
+									setDifficulte('toutes');
+								}}
+							>
+								Réinitialiser
+							</button>
+						</div>
+					)}
 				</section>
 
 				<Panier
