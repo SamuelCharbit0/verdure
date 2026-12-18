@@ -2,7 +2,6 @@
 // Hero et Footer sont déjà extraits : servez-vous-en comme modèles.
 // Partie 1 du TP : extraire CartePlante et Header.
 
-
 import { useState } from 'react';
 import { plantes } from './data/plantes.js';
 import Hero from './components/Hero.jsx';
@@ -75,7 +74,6 @@ function App() {
 			<Header sombre={sombre} onBasculerTheme={basculerTheme} />
 
 			<Bandeau message="Livraison offerte dès 40 € d'achat" />
-      
 
 			<Hero />
 
@@ -114,24 +112,21 @@ function App() {
 						</select>
 					</div>
 
-					<div className='produits'>
-						{plantesFiltrees.map((plante) => (
-							<CartePlante
-								key={plante.id}
-								plante={plante}
-								onAjouter={ajouterAuPanier}
-							/>
-						))}
-					</div>
 					{plantesFiltrees.length > 0 ? (
 						<div className='produits'>
 							{plantesFiltrees.map((plante) => (
-								<CartePlante key={plante.id} plante={plante} />
+								<CartePlante
+									key={plante.id}
+									plante={plante}
+									onAjouter={ajouterAuPanier}
+								/>
 							))}
 						</div>
 					) : (
 						<div className='message-vide'>
-							<p>Aucune plante ne correspond à votre recherche.</p>
+							<p>
+								Aucune plante ne correspond à votre recherche.
+							</p>
 							<button
 								type='button'
 								className='bouton'
