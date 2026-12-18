@@ -7,8 +7,7 @@ const LIBELLES = {
 	expert: 'Expert',
 };
 
-
-function CartePlante({ plante }) {
+function CartePlante({ plante, onAjouter }) {
 	const [details, setDetails] = useState(false);
 	const [likes, setLikes] = useState(0);
 
@@ -44,13 +43,23 @@ function CartePlante({ plante }) {
 					</div>
 				)}
 			</div>
-			<button className='lien-details' onClick={() => setLikes(likes + 1)}>
-      J'aime ({likes})
-    </button>
+
+			<button
+				type='button'
+				className='lien-details'
+				onClick={() => setLikes(likes + 1)}
+			>
+				J'aime ({likes})
+			</button>
 
 			<div className='produit-bas'>
 				<p className='prix'>{formaterPrix(plante.prix)}</p>
-				<button type='button' className='bouton-ajouter'>
+
+				<button
+					type='button'
+					className='bouton-ajouter'
+					onClick={() => onAjouter(plante)}
+				>
 					Ajouter
 				</button>
 			</div>
